@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاسبة البروتين والكارب والدهون</title>
+<meta name="claude:search" content="حاسبة تغذية عربية: يدخل المستخدم اسمه وعمره وطوله ووزنه ونشاطه وهدفه فتحسب احتياجه اليومي من السعرات والبروتين والكارب والدهون الصحية في الحالة الفعلية والمستقبلية، مع مقارنة بمعادلة الطول البسيطة ونصائح. تشبه حاسبات الماكروز.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--tx:#14211b;--mu:#5c6b63;--bd:#dfe7e2;--pr:#0f8a5f;--pr2:#e3f5ec;--p:#2f6fed;--c:#f59e0b;--f:#14a38b;--bad:#d64545;--badbg:#fdeaea;--ok:#0f8a5f;--okbg:#e3f5ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#17211c;--tx:#e8f1ec;--mu:#97a89f;--bd:#26352d;--pr:#2fc68c;--pr2:#14312a;--p:#6c9bff;--c:#fbbf24;--f:#3cc9b0;--bad:#ff7b7b;--badbg:#3a1c1c;--ok:#2fc68c;--okbg:#14312a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#17211c;--tx:#e8f1ec;--mu:#97a89f;--bd:#26352d;--pr:#2fc68c;--pr2:#14312a;--p:#6c9bff;--c:#fbbf24;--f:#3cc9b0;--bad:#ff7b7b;--badbg:#3a1c1c;--ok:#2fc68c;--okbg:#14312a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.6rem;margin:6px 0 2px;font-weight:800}
+.sub{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.15rem;margin:0 0 10px;font-weight:700}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:3px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--pr);border-color:transparent}
+button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--pr);color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+html[data-theme="dark"] button{color:#06251a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#06251a}}
+.err{color:var(--bad);margin-top:8px;font-size:.9rem;min-height:1em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.t{border:1px solid var(--bd);border-radius:14px;padding:12px;background:var(--bg)}
+.t b{display:block;font-size:1.6rem;line-height:1.2}
+.t span{color:var(--mu);font-size:.85rem}
+.t.k b{color:var(--pr)}.t.p b{color:var(--p)}.t.c b{color:var(--c)}.t.f b{color:var(--f)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 4px;background:var(--bd)}
+.bar i{display:block;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mu)}
+.lg em{font-style:normal}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--pr2);color:var(--pr)}
+.tag.bad{background:var(--badbg);color:var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:right}
+.tbl th{color:var(--mu);font-weight:500;font-size:.8rem}
+.sc{overflow-x:auto}
+ul{margin:6px 0 0;padding-inline-start:20px}
+li{margin-bottom:5px}
+.note{background:var(--badbg);color:var(--tx);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.92rem}
+.ok{background:var(--okbg)}
+.hide{display:none}
+.big{font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🥗 حاسبة البروتين والكارب والدهون</h1>
+<p class="sub">احسب احتياجك اليومي الفعلي والمستقبلي حسب هدفك</p>
+
+<div class="card">
+<div class="g">
+<div class="full"><label for="name">الاسم</label><input id="name" autocomplete="off"></div>
+<div><label for="gender">الجنس</label><select id="gender"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+<div><label for="age">العمر (سنة)</label><input id="age" type="number" inputmode="numeric" min="14" max="90"></div>
+<div><label for="height">الطول (سم)</label><input id="height" type="number" inputmode="numeric" min="120" max="230"></div>
+<div><label for="weight">الوزن (كغم)</label><input id="weight" type="number" inputmode="decimal" min="35" max="250"></div>
+<div class="full"><label for="act">النشاط الحركي</label>
+<select id="act">
+<option value="1.2">خامل (جلوس، بدون تمرين)</option>
+<option value="1.375">خفيف (تمرين 1–3 أيام/أسبوع)</option>
+<option value="1.55" selected>متوسط (تمرين 3–5 أيام/أسبوع)</option>
+<option value="1.725">عالٍ (تمرين 6–7 أيام/أسبوع)</option>
+<option value="1.9">عالٍ جداً (عمل بدني شاق + تمرين)</option>
+</select></div>
+<div class="full"><label for="goal">الهدف</label>
+<select id="goal">
+<option value="auto">تلقائي (حسب تحليل وزنك وطولك)</option>
+<option value="gain">زيادة وزن</option>
+<option value="lose">إنقاص وزن</option>
+<option value="keep">المحافظة على الوزن</option>
+</select></div>
+</div>
+<button id="go" type="button">احسب</button>
+<div class="err" id="err"></div>
+</div>
+
+<div id="out" class="hide">
+<div class="card" id="hello"></div>
+
+<div class="card">
+<h2>📍 الحالة الفعلية (للحفاظ على وزنك الحالي)</h2>
+<div id="cur"></div>
+</div>
+
+<div class="card">
+<h2>🎯 الحالة المستقبلية (حسب هدفك)</h2>
+<div id="fut"></div>
+</div>
+
+<div class="card">
+<h2>🍽️ توزيع الوجبات (6 وجبات، الحالة المستقبلية)</h2>
+<div id="meals"></div>
+</div>
+
+<div class="card">
+<h2>✅ فحص المعادلة القديمة</h2>
+<div class="sc"><table class="tbl" id="cmp"></table></div>
+<div id="verdict"></div>
+</div>
+
+<div class="card">
+<h2>💡 نصائح</h2>
+<ul id="tips"></ul>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var r=function(n){return Math.round(n)};
+var r1=function(n){return Math.round(n*10)/10};
+
+function macros(kcal,pk,fp,ref){
+  var p=pk*ref;
+  var f=Math.max(0.8*ref,kcal*fp/9);
+  var c=Math.max(0,(kcal-4*p-9*f)/4);
+  return {kcal:kcal,p:p,c:c,f:f};
+}
+function tiles(m){
+  var tk=4*m.p+4*m.c+9*m.f||1;
+  var pp=4*m.p/tk*100,cp=4*m.c/tk*100,fp=9*m.f/tk*100;
+  return '<div class="tiles">'+
+  '<div class="t k"><b>'+r(m.kcal)+'</b><span>سعرة حرارية / يوم</span></div>'+
+  '<div class="t p"><b>'+r(m.p)+' غم</b><span>بروتين</span></div>'+
+  '<div class="t c"><b>'+r(m.c)+' غم</b><span>كارب</span></div>'+
+  '<div class="t f"><b>'+r(m.f)+' غم</b><span>دهون صحية</span></div></div>'+
+  '<div class="bar"><i style="width:'+pp+'%;background:var(--p)"></i><i style="width:'+cp+'%;background:var(--c)"></i><i style="width:'+fp+'%;background:var(--f)"></i></div>'+
+  '<div class="lg"><em>بروتين '+r(pp)+'%</em><em>كارب '+r(cp)+'%</em><em>دهون '+r(fp)+'%</em></div>';
+}
+
+function run(){
+  var name=$('name').value.trim()||'صديقي';
+  var m=$('gender').value==='m';
+  var a=+$('age').value,h=+$('height').value,w=+$('weight').value,act=+$('act').value,goal=$('goal').value;
+  var e=$('err');
+  if(!(a>=14&&a<=90)){e.textContent='أدخل عمراً صحيحاً (14–90).';return}
+  if(!(h>=120&&h<=230)){e.textContent='أدخل طولاً صحيحاً (120–230 سم).';return}
+  if(!(w>=35&&w<=250)){e.textContent='أدخل وزناً صحيحاً (35–250 كغم).';return}
+  e.textContent='';
+
+  var hm=h/100,bmi=w/(hm*hm);
+  var bmiTxt=bmi<18.5?'نحافة':bmi<25?'وزن طبيعي':bmi<30?'وزن زائد':'سمنة';
+  var rec=bmi<18.5?'gain':bmi>=25?'lose':'keep';
+  var g=goal==='auto'?rec:goal;
+  var gName={gain:'زيادة الوزن',lose:'إنقاص الوزن',keep:'المحافظة على الوزن'}[g];
+  var lo=18.5*hm*hm,hi=24.9*hm*hm;
+  var bmr=10*w+6.25*h-5*a+(m?5:-161);
+  var tdee=bmr*act;
+  var ref=bmi>=30?27*hm*hm:w; /* في السمنة يُحسب البروتين على وزن مرجعي */
+
+  var cur=macros(tdee,1.8,0.27,ref);
+  var kf=g==='gain'?tdee*1.15:g==='lose'?Math.max(tdee*0.8,m?1500:1200):tdee;
+  var fut=macros(kf,g==='gain'?2.0:g==='lose'?2.2:1.8,g==='lose'?0.25:0.27,ref);
+  var wk=(kf-tdee)*7/7700;
+
+  $('hello').innerHTML='<div class="big"><b>'+esc(name)+'</b>، مؤشر كتلة جسمك <b>'+r1(bmi)+'</b> <span class="tag'+(bmi>=25||bmi<18.5?' bad':'')+'">'+bmiTxt+'</span></div>'+
+   '<div style="color:var(--mu);margin-top:4px">الوزن الصحي لطولك: '+r(lo)+' – '+r(hi)+' كغم · حرق الراحة (BMR): '+r(bmr)+' سعرة · إجمالي الحرق اليومي: '+r(tdee)+' سعرة</div>'+
+   '<div style="margin-top:6px">التحليل يوصي بـ: <b>'+{gain:'زيادة الوزن',lose:'إنقاص الوزن',keep:'المحافظة على الوزن'}[rec]+'</b>'+(goal!=='auto'&&goal!==rec?' (اخترت: '+gName+')':'')+'</div>';
+
+  $('cur').innerHTML=tiles(cur);
+
+  var chg=g==='keep'?'ثبات الوزن تقريباً':(wk>0?'+':'−')+Math.abs(r1(wk*4))+' كغم تقريباً شهرياً';
+  var dK=r(kf-tdee);
+  var dir=g==='keep'?'<span class="tag">محافظة</span>':'<span class="tag'+(g==='lose'?' bad':'')+'">'+(dK>0?'زيادة ':'نقصان ')+Math.abs(dK)+' سعرة/يوم</span>';
+  var dP=r(fut.p-cur.p),dC=r(fut.c-cur.c),dF=r(fut.f-cur.f);
+  var sg=function(x){return x>0?'+'+x:x<0?'−'+Math.abs(x):'0'};
+  $('fut').innerHTML='<div style="margin-bottom:8px">الهدف: <b>'+gName+'</b> '+dir+' · المتوقع: '+chg+'</div>'+tiles(fut)+
+   '<div style="margin-top:10px;color:var(--mu);font-size:.9rem">التغيير مقارنة بالحالة الفعلية: بروتين '+sg(dP)+' غم · كارب '+sg(dC)+' غم · دهون '+sg(dF)+' غم</div>';
+
+  $('meals').innerHTML='<div class="tiles"><div class="t k"><b>'+r(fut.kcal/6)+'</b><span>سعرة / وجبة</span></div>'+
+   '<div class="t p"><b>'+r(fut.p/6)+' غم</b><span>بروتين / وجبة</span></div>'+
+   '<div class="t c"><b>'+r(fut.c/6)+' غم</b><span>كارب / وجبة</span></div>'+
+   '<div class="t f"><b>'+r1(fut.f/6)+' غم</b><span>دهون / وجبة</span></div></div>'+
+   '<div style="color:var(--mu);font-size:.88rem;margin-top:8px">الدهون تشمل زيت الزيتون والمكسرات؛ احسبها ضمن الكمية ولا تضفها فوقها. ملعقة زيت زيتون ≈ 13 غم دهون.</div>';
+
+  /* فحص المعادلة القديمة */
+  var oref=(h-100)+5;
+  var old={p:oref*2,c:oref*3.3,f:oref*0.5};old.kcal=4*old.p+4*old.c+9*old.f;
+  var fatPct=9*old.f/old.kcal*100;
+  var row=function(l,o,n,u){return '<tr><td>'+l+'</td><td>'+r(o)+u+'</td><td>'+r(n)+u+'</td></tr>'};
+  $('cmp').innerHTML='<tr><th></th><th>معادلتك (وزن مرجعي '+oref+')</th><th>المحسوبة لك (فعلي)</th></tr>'+
+   row('سعرات',old.kcal,cur.kcal,'')+row('بروتين',old.p,cur.p,' غم')+row('كارب',old.c,cur.c,' غم')+row('دهون',old.f,cur.f,' غم');
+  var v='<div class="note"><b>النتيجة:</b><ul>'+
+   '<li>البروتين (2 غم لكل كغم): <b>مقبول</b> ضمن المدى 1.6–2.2.</li>'+
+   '<li>الدهون 0.5 غم لكل كغم: <b>منخفضة جداً</b> ('+r(fatPct)+'% من سعراتك). الصحيح 0.8–1 غم/كغم أو 20–35% من السعرات لأن الدهون ضرورية للهرمونات وامتصاص الفيتامينات.</li>'+
+   '<li>الكارب 3.3 غم/كغم: رقم ثابت لا يتغير مع النشاط. الصحيح يتحدد بالسعرات المتبقية بعد البروتين والدهون.</li>'+
+   '<li>المعادلة تتجاهل <b>العمر والجنس والوزن الفعلي والنشاط والهدف</b>، فتعطي الرقم نفسه لكل من طوله 184. لذلك تُعد تقديراً أولياً فقط.</li></ul></div>';
+  $('verdict').innerHTML=v;
+
+  var tips={
+   gain:['زد السعرات تدريجياً وبشكل نظيف: أرز، شوفان، بطاطا، مكسرات، زبدة فول سوداني، حليب كامل الدسم.','تمرّن بالأوزان 3–5 أيام أسبوعياً لتتحول الزيادة إلى عضل لا دهون.','هدفك زيادة 0.25–0.5 كغم أسبوعياً؛ إن زاد أكثر قلّل 100–150 سعرة.','لا تتخطَّ الوجبات، وخذ وجبة خفيفة عالية السعرات قبل النوم.'],
+   lose:['العجز المحسوب معتدل؛ لا تنزل أقل من الحد الأدنى للسعرات لأنه يفقدك العضل.','أبقِ البروتين مرتفعاً في كل وجبة للشبع والحفاظ على العضل، ومارس تمارين الأوزان.','أكثر الخضار والألياف وقلّل المشروبات الغازية والعصائر والحلويات.','النزول الآمن 0.5–1 كغم أسبوعياً؛ إن توقف الوزن أسبوعين اخفض 100 سعرة أو زد المشي.'],
+   keep:['ثبّت السعرات المحسوبة وراقب وزنك كل أسبوع بنفس الوقت والظروف.','إن تغير وزنك أكثر من 1 كغم خلال أسبوعين عدّل 100–150 سعرة.','حافظ على تمارين الأوزان 2–4 مرات أسبوعياً للحفاظ على العضل.']
+  };
+  var gen=['اشرب نحو '+(Math.round(w*0.035*10)/10)+' لتر ماء يومياً وأكثر مع الحر والتمرين.','قدّم الأغذية الطبيعية: صدر دجاج، سمك، بيض، عدس، أرز، شوفان، خضار وفواكه.','الدهون الصحية: زيت الزيتون، المكسرات، الأفوكادو، السمك الدهني.','نم 7–9 ساعات؛ قلة النوم تضعف الحرق وتزيد الجوع.','الأرقام تقديرية؛ قيّم النتيجة بعد 2–3 أسابيع وعدّل. وعند وجود مرض مزمن راجع طبيباً أو أخصائي تغذية.'];
+  $('tips').innerHTML=tips[g].concat(gen).map(function(t){return '<li>'+t+'</li>'}).join('');
+
+  $('out').classList.remove('hide');
+  $('hello').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('go').addEventListener('click',run);
+})();
+</script>
+</body>
+</html>
